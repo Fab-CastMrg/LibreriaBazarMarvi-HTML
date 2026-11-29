@@ -1,0 +1,61 @@
+:root {
+  --disabled: #d7d4d5;
+  --editable: #e8f4f8;
+}
+
+.admin-main {
+  min-height: calc(100vh - 148px);
+}
+
+.catalog-search {
+  max-width: 560px;
+}
+
+.search-results {
+  max-width: 560px;
+}
+
+.search-result {
+  border: 0;
+  border-bottom: 1px solid #c5c5c5;
+  background: #d7d7d7;
+  color: #111;
+  text-align: left;
+}
+
+.search-result:hover {
+  background: #c6dce5;
+}
+
+.product-card {
+  max-width: 560px;
+  min-height: 360px;
+}
+
+.editor-card {
+  width: 100%;
+}
+
+.editor-field {
+  min-height: 52px;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  background: var(--disabled);
+  border-radius: 0.25rem;
+}
+
+.editor-field:has(input:not(:disabled)) {
+  background: var(--editable);
+}
+
+.editor-field input:disabled {
+  background: transparent;
+}
+
+.editor-actions .btn {
+  min-height: 48px;
+}
+
+#admin-notice[hidden] {
+  display: none;
+}

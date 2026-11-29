@@ -1,0 +1,87 @@
+.management-main {
+  min-height: calc(100vh - 148px);
+}
+
+.category-filter p {
+  color: var(--marvi-blue);
+}
+
+.category-pagination {
+  width: 100%;
+}
+
+.category-buttons {
+  min-width: 0;
+}
+
+.category-button {
+  --bs-nav-pills-link-active-bg: var(--marvi-orange);
+  color: #fff;
+  background: var(--marvi-orange);
+  white-space: nowrap;
+}
+
+.category-button.active,
+.category-button:hover {
+  background: #e76f16;
+  color: #fff;
+}
+
+.category-pagination .page-link {
+  flex: 0 0 42px;
+  padding: 0.2rem;
+  text-align: center;
+}
+
+.category-pagination button:disabled {
+  background: #d7d4d5;
+  border-color: #d7d4d5;
+  color: #777;
+}
+
+.management-table-wrapper {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.management-table {
+  min-width: 760px;
+}
+
+.management-table th,
+.management-table td {
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  min-width: 86px;
+  text-align: center;
+}
+
+.status-empty {
+  background: #f8d7da;
+  color: #a61b29;
+}
+
+.status-risk {
+  background: #fff0bd;
+  color: #8a6400;
+}
+
+.status-ok {
+  background: #d9f0df;
+  color: #236b38;
+}
+
+@media (max-width: 575.98px) {
+  .category-buttons {
+    overflow-x: auto;
+  }
+
+  .category-button {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

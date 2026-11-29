@@ -1,0 +1,112 @@
+:root {
+  --editable: #e8f4f8;
+  --warning: #fff3bd;
+  --danger: #a72822;
+}
+
+.inventory-main {
+  min-height: calc(100vh - 148px);
+}
+
+.stock-search {
+  max-width: 520px;
+}
+
+.stock-suggestions {
+  max-width: 520px;
+}
+
+.stock-suggestion {
+  border: 0;
+  border-bottom: 1px solid #c5c5c5;
+  background: #d7d7d7;
+  color: #111;
+  text-align: left;
+}
+
+.stock-suggestion:hover {
+  background: #c6dce5;
+}
+
+.stock-table-wrapper {
+  min-height: 390px;
+}
+
+.stock-table {
+  min-width: 620px;
+  table-layout: fixed;
+}
+
+.stock-table th,
+.stock-table td {
+  overflow-wrap: anywhere;
+}
+
+.stock-table th:first-child,
+.stock-table td:first-child {
+  width: 72px;
+  text-align: center;
+}
+
+.stock-table th:nth-child(2),
+.stock-table td:nth-child(2) {
+  width: 38%;
+}
+
+.stock-table tbody tr.status-warning,
+.stock-table tbody tr.status-warning th,
+.stock-table tbody tr.status-warning td {
+  background: var(--warning);
+}
+
+.stock-table tbody tr.status-danger,
+.stock-table tbody tr.status-danger th,
+.stock-table tbody tr.status-danger td {
+  background: #f8d7da;
+}
+
+.stock-table tbody tr.selected th,
+.stock-table tbody tr.selected td {
+  background: var(--editable);
+}
+
+.stock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+
+.stock-status img {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+}
+
+.settings-card {
+  background: #d9d9d9;
+}
+
+.setting-row {
+  min-height: 52px;
+  padding: 0.7rem 1rem;
+  background: #fdfdfd;
+  border: 0;
+}
+
+.editable-setting {
+  background: #d1d1d1;
+}
+
+.editable-setting.is-editable {
+  background: var(--editable);
+}
+
+.editable-setting input:disabled {
+  cursor: not-allowed;
+}
+
+#update-notice[hidden],
+#stock-alert[hidden] {
+  display: none;
+}

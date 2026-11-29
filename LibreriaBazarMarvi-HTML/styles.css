@@ -1,0 +1,99 @@
+:root {
+  --orange: #f27e23;
+  --blue: #062f63;
+  --input-gray: #d8d8d8;
+  --page-white: #fdfcfb;
+}
+
+.login-page {
+  min-height: 100vh;
+  background: var(--page-white);
+}
+
+.brand-panel {
+  min-height: 300px;
+  padding: 3rem;
+  background: var(--orange);
+}
+
+.brand-content {
+  width: min(100%, 365px);
+}
+
+.brand-logo {
+  width: 100%;
+  height: auto;
+}
+
+.brand-title {
+  margin: 1rem 0 0;
+  color: var(--blue);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.login-panel {
+  padding: 5rem 2rem;
+  background: var(--page-white);
+}
+
+.login-card {
+  width: min(100%, 552px);
+  min-height: 592px;
+  margin: 0 auto;
+  padding: 1rem 5.3rem 3.25rem;
+  border-radius: 23px;
+  background: var(--orange);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.user-avatar {
+  display: block;
+  margin-bottom: 2rem;
+}
+
+.login-form label {
+  color: #fff;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 700;
+}
+
+.login-form input {
+  min-height: 45px;
+  border: 0;
+  background: var(--input-gray);
+  color: #222;
+}
+
+.login-form .btn-marvi {
+  align-self: center;
+  padding: 1.1rem 1.5rem;
+  font: 800 1.25rem "Roboto Slab", Georgia, serif;
+  text-transform: uppercase;
+}
+
+.form-message {
+  min-height: 1.25rem;
+  margin: 0;
+  color: var(--blue);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 991.98px) {
+  .login-panel {
+    padding: 2rem 1rem;
+  }
+
+  .login-card {
+    min-height: auto;
+    padding: 1.5rem 2rem 2.5rem;
+  }
+}

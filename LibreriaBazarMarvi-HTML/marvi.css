@@ -1,0 +1,156 @@
+:root {
+  --marvi-orange: #ff8526;
+  --marvi-blue: #163f8a;
+  --marvi-paper: #fdfcfb;
+}
+
+body {
+  background: var(--marvi-paper);
+  color: #141414;
+  font-family: "Roboto Slab", Georgia, serif;
+}
+
+.btn-marvi {
+  --bs-btn-color: #111;
+  --bs-btn-bg: var(--marvi-orange);
+  --bs-btn-border-color: var(--marvi-orange);
+  --bs-btn-hover-color: #111;
+  --bs-btn-hover-bg: #e76f16;
+  --bs-btn-hover-border-color: #e76f16;
+  --bs-btn-active-color: #111;
+  --bs-btn-active-bg: #d96612;
+  --bs-btn-active-border-color: #d96612;
+  --bs-btn-disabled-color: #111;
+  --bs-btn-disabled-bg: var(--marvi-orange);
+  --bs-btn-disabled-border-color: var(--marvi-orange);
+}
+
+.btn-outline-marvi {
+  --bs-btn-color: var(--marvi-blue);
+  --bs-btn-border-color: var(--marvi-orange);
+  --bs-btn-hover-color: #111;
+  --bs-btn-hover-bg: var(--marvi-orange);
+  --bs-btn-hover-border-color: var(--marvi-orange);
+  --bs-btn-active-color: #111;
+  --bs-btn-active-bg: var(--marvi-orange);
+  --bs-btn-active-border-color: var(--marvi-orange);
+}
+
+.text-marvi-blue {
+  color: var(--marvi-blue) !important;
+}
+
+.sales-header {
+  background: var(--marvi-orange);
+  color: #fff;
+}
+
+.sales-header__content {
+  min-height: 148px;
+  padding: 1.5rem 4.5rem;
+}
+
+.sales-header__brand {
+  color: #fff;
+  text-decoration: none;
+  line-height: 0.9;
+}
+
+.sales-header__brand:hover,
+.sales-header__brand:focus {
+  color: #fff;
+}
+
+.sales-header__business {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.sales-header__brand h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 5vw, 3.7rem);
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.sales-header__subtitle {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sales-header__logo {
+  width: 115px;
+  height: 115px;
+  margin-left: 1.5rem;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sales-header .navbar-toggler {
+  border-color: rgb(255 255 255 / 55%);
+}
+
+.sales-header .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+.sales-nav .nav-link {
+  border-radius: 0.35rem;
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.sales-nav .nav-link:hover,
+.sales-nav .nav-link.active {
+  background: rgb(255 255 255 / 20%);
+  color: #fff;
+}
+
+.product-thumbnail {
+  width: 56px;
+  height: 56px;
+  padding: 2px;
+  object-fit: cover;
+  flex: 0 0 56px;
+}
+
+.ticket-product-thumbnail,
+.table-product-thumbnail {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.marvi-floating-state {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1055;
+  width: min(90vw, 420px);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 22%);
+  text-align: center;
+}
+
+@media (max-width: 991.98px) {
+  .sales-header__content {
+    min-height: 118px;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .sales-header__logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .sales-nav {
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+}
