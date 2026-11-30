@@ -76,11 +76,10 @@ function saveProducts() {
 }
 
 function getProductImage(product) {
-  const imageValue = typeof product.image === "string" ? product.image : "";
-  const image = imageValue.trim();
+  const image = typeof product.image === "string" ? product.image.trim() : "";
   const safeImage = image.replace(/^\.?\//, "");
   const isAssetImage = /^assets\/products\/[A-Za-z0-9._/-]+\.(svg|png|jpg|jpeg|webp)$/i.test(safeImage);
-  const isDataImage = /^data:image\/(?:jpeg|png|webp);base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$/.test(imageValue);
+  const isDataImage = /^data:image\/(?:jpeg|png|webp);base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$/.test(image);
   return isAssetImage || isDataImage
     ? safeImage
     : PLACEHOLDER_IMAGE;
@@ -208,6 +207,7 @@ const tax = total - subtotal;
 subtotalElement.textContent = formatCurrency(subtotal);
 taxElement.textContent = formatCurrency(tax);
 totalElement.textContent = formatCurrency(total);
+confirmSaleButton.disabled = cart.length === 0;
 }
 
 function changeQuantity(item, change) {
