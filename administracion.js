@@ -8,7 +8,10 @@ const clearSearchButton = document.querySelector("#clear-search");
 const cancelButton = document.querySelector("#cancel-edit");
 const notice = document.querySelector("#admin-notice");
 const noticeText = document.querySelector("#notice-text");
-const fields = [...productForm.querySelectorAll("input")];
+const imageInput = productForm.querySelector("#image");
+const imagePreview = productForm.querySelector("#image-preview");
+const removeImageButton = productForm.querySelector("#remove-image");
+const fields = [...productForm.querySelectorAll("input:not([type=\"file\"])")];
 const PLACEHOLDER_IMAGE = "assets/products/placeholder.svg";
 
 const initialProducts = [
@@ -17,6 +20,7 @@ const initialProducts = [
     category: "Cuadernos",
     brand: "Stanford",
     code: "775123456789t",
+    image: "assets/products/cuaderno_standfor.jpg",
     cost: 4.5,
     price: 6.5,
     stock: 45,
@@ -26,6 +30,7 @@ const initialProducts = [
     category: "Escritura",
     brand: "Faber-Castell",
     code: "4005401170012",
+    image: "assets/products/lapiz_grafito.jpg",
     cost: 0.8,
     price: 1.5,
     stock: 80,
@@ -35,26 +40,36 @@ const initialProducts = [
     category: "Arte",
     brand: "Artesco",
     code: "7751234567805",
+    image: "assets/products/colores.jpg",
     cost: 8,
     price: 12,
     stock: 30,
   },
 ];
 
+const initialProductsByCode = new Map(initialProducts.map((product) => [product.code, product]));
 let products = loadProducts();
 let selectedProduct = null;
 let editingIndex = null;
 let noticeTimeout;
+let selectedImage = null;
+let imageRemoved = false;
+let imageRequest = 0;
 
 function loadProducts() {
   try {
     const savedProducts = localStorage.getItem(STORAGE_KEY);
-    return savedProducts
-      ? JSON.parse(savedProducts).map((product) => ({
-          ...product,
-          stock: Number(product.stock ?? 0),
-        }))
-      : initialProducts;
+    const parsedProducts = savedProducts ? JSON.parse(savedProducts) : initialProducts;
+    return parsedProducts.map((product) => {
+      const initialProduct = initialProductsByCode.get(product.code);
+      return {
+        ...product,
+        ...(!Object.prototype.hasOwnProperty.call(product, "image") && initialProduct
+          ? { image: initialProduct.image }
+          : {}),
+        stock: Number(product.stock ?? 0),
+      };
+    });
   } catch (error) {
     console.error("No se pudo leer el catálogo guardado.", error);
     return initialProducts;
@@ -66,11 +81,72 @@ function saveProducts() {
 }
 
 function getProductImage(product) {
-  const image = typeof product.image === "string" ? product.image.trim() : "";
+  const imageValue = typeof product.image === "string" ? product.image : "";
+  const image = imageValue.trim();
   const safeImage = image.replace(/^\.?\//, "");
-  return /^assets\/products\/[A-Za-z0-9._/-]+\.(svg|png|jpg|jpeg|webp)$/i.test(safeImage)
+  const isAssetImage = /^assets\/products\/[A-Za-z0-9._/-]+\.(svg|png|jpg|jpeg|webp)$/i.test(safeImage);
+  const isDataImage = /^data:image\/(?:jpeg|png|webp);base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$/.test(imageValue);
+  return isAssetImage || isDataImage
     ? safeImage
     : PLACEHOLDER_IMAGE;
+}
+
+function updateImagePreview() {
+  const image = selectedImage ?? (imageRemoved ? null : selectedProduct?.image);
+  imagePreview.src = image ? getProductImage({ image }) : PLACEHOLDER_IMAGE;
+  imagePreview.alt = fields.find((field) => field.name === "name").value.trim()
+    || "Vista previa de la imagen del producto";
+}
+
+function resetImageSelection() {
+  imageRequest += 1;
+  selectedImage = null;
+  imageRemoved = false;
+  imageInput.value = "";
+  updateImagePreview();
+}
+
+function handleImageSelection(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    showNotice("Selecciona un archivo JPG, PNG o WEBP válido.");
+    imageInput.value = "";
+    return;
+  }
+
+  const request = ++imageRequest;
+  const objectUrl = URL.createObjectURL(file);
+  const image = new Image();
+  image.onload = () => {
+    URL.revokeObjectURL(objectUrl);
+    if (request !== imageRequest) return;
+
+    try {
+      const scale = Math.min(1, 300 / image.naturalWidth, 300 / image.naturalHeight);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("No se pudo crear el contexto del canvas.");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      selectedImage = canvas.toDataURL("image/jpeg", 0.8);
+      imageRemoved = false;
+      updateImagePreview();
+    } catch (error) {
+      console.error("No se pudo procesar la imagen seleccionada.", error);
+      showNotice("No se pudo procesar la imagen seleccionada.");
+      imageInput.value = "";
+    }
+  };
+  image.onerror = () => {
+    URL.revokeObjectURL(objectUrl);
+    if (request !== imageRequest) return;
+    showNotice("Selecciona un archivo JPG, PNG o WEBP válido.");
+    imageInput.value = "";
+  };
+  image.src = objectUrl;
 }
 
 function formatCurrency(value) {
@@ -170,13 +246,18 @@ function renderProductInfo(product) {
 
 function enableEditing() {
   if (!selectedProduct) return;
+  resetImageSelection();
   fields.forEach((field) => {
     field.disabled = false;
     field.value = selectedProduct[field.name];
   });
+  imageInput.disabled = false;
+  removeImageButton.disabled = false;
+  updateImagePreview();
 }
 
 function cancelEdit() {
+  resetImageSelection();
   fields.forEach((field) => {
     field.disabled = true;
     field.value = "";
@@ -187,9 +268,13 @@ function cancelEdit() {
       field.value = selectedProduct[field.name];
     });
   }
+  imageInput.disabled = true;
+  removeImageButton.disabled = true;
+  updateImagePreview();
 }
 
 function startNewProduct() {
+  resetImageSelection();
   selectedProduct = null;
   editingIndex = null;
   productInfo.innerHTML = "<p>Completa los campos para registrar un producto nuevo.</p>";
@@ -197,6 +282,9 @@ function startNewProduct() {
     field.disabled = false;
     field.value = "";
   });
+  imageInput.disabled = false;
+  removeImageButton.disabled = false;
+  updateImagePreview();
   fields[0].focus();
 }
 
@@ -219,32 +307,67 @@ productForm.addEventListener("submit", (event) => {
     return;
   }
 
-  const product = Object.fromEntries(
+  const productFields = Object.fromEntries(
     fields.map((field) => [
       field.name,
       ["cost", "price"].includes(field.name) ? Number(field.value) : field.value.trim(),
     ]),
   );
+  const previousProducts = products;
+  const previousSelectedProduct = selectedProduct;
+  const previousEditingIndex = editingIndex;
+  const updatedProducts = products.slice();
+  const imageChanged = selectedImage !== null || imageRemoved;
+  let successMessage;
 
   if (editingIndex === null) {
-    product.stock = 0;
-    products.push(product);
+    const product = { ...productFields, stock: 0 };
+    if (selectedImage !== null) product.image = selectedImage;
+    else if (imageRemoved) product.image = null;
+    updatedProducts.push(product);
     selectedProduct = product;
-    editingIndex = products.length - 1;
-    showNotice("Producto creado con éxito");
+    editingIndex = updatedProducts.length - 1;
+    successMessage = "Producto creado con éxito";
   } else {
     const currentProduct = products[editingIndex];
-    products[editingIndex] = { ...currentProduct, ...product };
-    selectedProduct = products[editingIndex];
-    showNotice("Cambios guardados con éxito");
+    const product = { ...currentProduct, ...productFields };
+    if (selectedImage !== null) product.image = selectedImage;
+    else if (imageRemoved) product.image = null;
+    updatedProducts[editingIndex] = product;
+    selectedProduct = product;
+    successMessage = "Cambios guardados con éxito";
   }
 
-  saveProducts();
+  products = updatedProducts;
+  try {
+    saveProducts();
+  } catch (error) {
+    products = previousProducts;
+    selectedProduct = previousSelectedProduct;
+    editingIndex = previousEditingIndex;
+    const quotaExceeded = error.name === "QuotaExceededError";
+    if (!quotaExceeded) console.error("No se pudo guardar el catálogo.", error);
+    showNotice(quotaExceeded && imageChanged
+      ? "No se pudo guardar la imagen: espacio insuficiente. Prueba con una imagen más pequeña."
+      : "No se pudieron guardar los cambios.");
+    return;
+  }
+
+  showNotice(successMessage);
   renderSearchResults(searchInput.value);
-  renderProductInfo(product);
+  renderProductInfo(selectedProduct);
   cancelEdit();
 });
 
+imageInput.addEventListener("change", handleImageSelection);
+removeImageButton.addEventListener("click", () => {
+  imageRequest += 1;
+  selectedImage = null;
+  imageRemoved = true;
+  imageInput.value = "";
+  updateImagePreview();
+});
+fields.find((field) => field.name === "name").addEventListener("input", updateImagePreview);
 cancelButton.addEventListener("click", cancelEdit);
 newProductButton.addEventListener("click", startNewProduct);
 clearSearchButton.addEventListener("click", () => {

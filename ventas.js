@@ -18,6 +18,7 @@ const initialProducts = [
     brand: "Stanford",
     stock: 45,
     code: "775123456789t",
+    image: "assets/products/cuaderno_standfor.jpg",
     price: 6.5,
   },
   {
@@ -26,6 +27,7 @@ const initialProducts = [
     brand: "Faber-Castell",
     stock: 80,
     code: "4005401170012",
+    image: "assets/products/lapiz_grafito.jpg",
     price: 1.5,
   },
   {
@@ -34,10 +36,12 @@ const initialProducts = [
     brand: "Artesco",
     stock: 30,
     code: "7751234567805",
+    image: "assets/products/colores.jpg",
     price: 12,
   },
 ];
 
+const initialProductsByCode = new Map(initialProducts.map((product) => [product.code, product]));
 const products = loadProducts();
 const cart = [];
 let selectedProduct = null;
@@ -48,10 +52,16 @@ function loadProducts() {
     const savedProducts = localStorage.getItem("marvi-products");
 
     if (savedProducts) {
-      return JSON.parse(savedProducts).map((product) => ({
-        ...product,
-        stock: product.stock ?? 0,
-      }));
+      return JSON.parse(savedProducts).map((product) => {
+        const initialProduct = initialProductsByCode.get(product.code);
+        return {
+          ...product,
+          ...(!Object.prototype.hasOwnProperty.call(product, "image") && initialProduct
+            ? { image: initialProduct.image }
+            : {}),
+          stock: product.stock ?? 0,
+        };
+      });
     }
   } catch (error) {
     console.error("No se pudo leer el catálogo guardado.", error);
@@ -66,9 +76,12 @@ function saveProducts() {
 }
 
 function getProductImage(product) {
-  const image = typeof product.image === "string" ? product.image.trim() : "";
+  const imageValue = typeof product.image === "string" ? product.image : "";
+  const image = imageValue.trim();
   const safeImage = image.replace(/^\.?\//, "");
-  return /^assets\/products\/[A-Za-z0-9._/-]+\.(svg|png|jpg|jpeg|webp)$/i.test(safeImage)
+  const isAssetImage = /^assets\/products\/[A-Za-z0-9._/-]+\.(svg|png|jpg|jpeg|webp)$/i.test(safeImage);
+  const isDataImage = /^data:image\/(?:jpeg|png|webp);base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$/.test(imageValue);
+  return isAssetImage || isDataImage
     ? safeImage
     : PLACEHOLDER_IMAGE;
 }

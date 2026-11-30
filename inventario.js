@@ -21,6 +21,7 @@ const initialProducts = [
     category: "Cuadernos",
     brand: "Stanford",
     code: "775123456789t",
+    image: "assets/products/cuaderno_standfor.jpg",
     cost: 4.5,
     price: 6.5,
     stock: 45,
@@ -31,6 +32,7 @@ const initialProducts = [
     category: "Escritura",
     brand: "Faber-Castell",
     code: "4005401170012",
+    image: "assets/products/lapiz_grafito.jpg",
     cost: 0.8,
     price: 1.5,
     stock: 80,
@@ -41,12 +43,14 @@ const initialProducts = [
     category: "Arte",
     brand: "Artesco",
     code: "7751234567805",
+    image: "assets/products/colores.jpg",
     cost: 8,
     price: 12,
     stock: 30,
     minStock: 5,
   },
 ];
+const initialProductsByCode = new Map(initialProducts.map((product) => [product.code, product]));
 
 const products = loadProducts();
 let selectedProduct = null;
@@ -56,11 +60,17 @@ function loadProducts() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     const parsed = saved ? JSON.parse(saved) : initialProducts;
-    return parsed.map((product) => ({
-      ...product,
-      stock: Number.isFinite(Number(product.stock)) ? Number(product.stock) : 0,
-      minStock: Number.isFinite(Number(product.minStock)) ? Number(product.minStock) : 5,
-    }));
+    return parsed.map((product) => {
+      const initialProduct = initialProductsByCode.get(product.code);
+      return {
+        ...product,
+        ...(!Object.prototype.hasOwnProperty.call(product, "image") && initialProduct
+          ? { image: initialProduct.image }
+          : {}),
+        stock: Number.isFinite(Number(product.stock)) ? Number(product.stock) : 0,
+        minStock: Number.isFinite(Number(product.minStock)) ? Number(product.minStock) : 5,
+      };
+    });
   } catch (error) {
     console.error("No se pudo leer el inventario guardado.", error);
     return initialProducts;
@@ -72,9 +82,12 @@ function saveProducts() {
 }
 
 function getProductImage(product) {
-  const image = typeof product.image === "string" ? product.image.trim() : "";
+  const imageValue = typeof product.image === "string" ? product.image : "";
+  const image = imageValue.trim();
   const safeImage = image.replace(/^\.?\//, "");
-  return /^assets\/products\/[A-Za-z0-9._/-]+\.(svg|png|jpg|jpeg|webp)$/i.test(safeImage)
+  const isAssetImage = /^assets\/products\/[A-Za-z0-9._/-]+\.(svg|png|jpg|jpeg|webp)$/i.test(safeImage);
+  const isDataImage = /^data:image\/(?:jpeg|png|webp);base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$/.test(imageValue);
+  return isAssetImage || isDataImage
     ? safeImage
     : PLACEHOLDER_IMAGE;
 }

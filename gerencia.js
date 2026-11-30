@@ -6,11 +6,12 @@ const nextCategories = document.querySelector("#next-categories");
 const PLACEHOLDER_IMAGE = "assets/products/placeholder.svg";
 
 const initialProducts = [
-  { name: "Cuaderno Stanford 100h rayado", category: "Cuadernos", brand: "Stanford", code: "775123456789t", stock: 45, minStock: 10 },
-  { name: "Lápiz de grafito", category: "Escritura", brand: "Faber-Castell", code: "4005401170012", stock: 80, minStock: 20 },
-  { name: "Colores x12", category: "Arte", brand: "Artesco", code: "7751234567805", stock: 30, minStock: 5 },
+  { name: "Cuaderno Stanford 100h rayado", category: "Cuadernos", brand: "Stanford", code: "775123456789t", image: "assets/products/cuaderno_standfor.jpg", stock: 45, minStock: 10 },
+  { name: "Lápiz de grafito", category: "Escritura", brand: "Faber-Castell", code: "4005401170012", image: "assets/products/lapiz_grafito.jpg", stock: 80, minStock: 20 },
+  { name: "Colores x12", category: "Arte", brand: "Artesco", code: "7751234567805", image: "assets/products/colores.jpg", stock: 30, minStock: 5 },
 ];
 
+const initialProductsByCode = new Map(initialProducts.map((product) => [product.code, product]));
 let products = loadProducts();
 let activeCategory = "Todo";
 let categoryPage = 0;
@@ -18,11 +19,17 @@ let categoryPage = 0;
 function loadProducts() {
   try {
     const savedProducts = localStorage.getItem(STORAGE_KEY);
-    return (savedProducts ? JSON.parse(savedProducts) : initialProducts).map((product) => ({
-      ...product,
-      stock: Number(product.stock ?? 0),
-      minStock: Number(product.minStock ?? 5),
-    }));
+    return (savedProducts ? JSON.parse(savedProducts) : initialProducts).map((product) => {
+      const initialProduct = initialProductsByCode.get(product.code);
+      return {
+        ...product,
+        ...(!Object.prototype.hasOwnProperty.call(product, "image") && initialProduct
+          ? { image: initialProduct.image }
+          : {}),
+        stock: Number(product.stock ?? 0),
+        minStock: Number(product.minStock ?? 5),
+      };
+    });
   } catch (error) {
     console.error("No se pudo leer el catálogo guardado.", error);
     return initialProducts;
@@ -40,9 +47,12 @@ function getStatus(product) {
 }
 
 function getProductImage(product) {
-  const image = typeof product.image === "string" ? product.image.trim() : "";
+  const imageValue = typeof product.image === "string" ? product.image : "";
+  const image = imageValue.trim();
   const safeImage = image.replace(/^\.?\//, "");
-  return /^assets\/products\/[A-Za-z0-9._/-]+\.(svg|png|jpg|jpeg|webp)$/i.test(safeImage)
+  const isAssetImage = /^assets\/products\/[A-Za-z0-9._/-]+\.(svg|png|jpg|jpeg|webp)$/i.test(safeImage);
+  const isDataImage = /^data:image\/(?:jpeg|png|webp);base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$/.test(imageValue);
+  return isAssetImage || isDataImage
     ? safeImage
     : PLACEHOLDER_IMAGE;
 }

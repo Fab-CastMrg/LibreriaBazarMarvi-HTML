@@ -7,14 +7,6 @@
   min-height: calc(100vh - 148px);
 }
 
-.catalog-search {
-  max-width: 560px;
-}
-
-.search-results {
-  max-width: 560px;
-}
-
 .search-result {
   border: 0;
   border-bottom: 1px solid #c5c5c5;
@@ -28,12 +20,13 @@
 }
 
 .product-card {
-  max-width: 560px;
   min-height: 360px;
 }
 
-.editor-card {
-  width: 100%;
+.product-image-preview {
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: contain;
 }
 
 .editor-field {
