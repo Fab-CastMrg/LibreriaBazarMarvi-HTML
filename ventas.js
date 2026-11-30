@@ -189,12 +189,12 @@ function renderTicket() {
     }),
   );
 
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const tax = subtotal * 0.18;
-  subtotalElement.textContent = formatCurrency(subtotal);
-  taxElement.textContent = formatCurrency(tax);
-  totalElement.textContent = formatCurrency(subtotal + tax);
-  confirmSaleButton.disabled = cart.length === 0;
+const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+const subtotal = total / 1.18;
+const tax = total - subtotal;
+subtotalElement.textContent = formatCurrency(subtotal);
+taxElement.textContent = formatCurrency(tax);
+totalElement.textContent = formatCurrency(total);
 }
 
 function changeQuantity(item, change) {
