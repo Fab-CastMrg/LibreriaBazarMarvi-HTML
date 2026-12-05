@@ -5,9 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Inicio de sesión de Librería Bazar Marvi"
+      content="Librería Bazar Marvi: útiles escolares, artículos de oficina, arte, manualidades y regalos. Preparamos tu lista escolar. Consulta nuestro catálogo y horario."
     />
-    <title>Librería Bazar Marvi | Iniciar sesión</title>
+    <meta property="og:title" content="Librería Bazar Marvi" />
+    <meta property="og:description" content="Útiles escolares, oficina, arte y regalos. Preparamos tu lista escolar." />
+    <meta property="og:image" content="assets/logo.png" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#ff8526" />
+    <title>Librería Bazar Marvi | Útiles escolares, oficina y regalos</title>
+    <link rel="icon" href="assets/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,53 +27,372 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="marvi.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="sitio.css" />
     <link rel="stylesheet" href="accessibility.css" />
   </head>
-  <body>
+  <body data-bs-spy="scroll" data-bs-target="#siteNavbar" data-bs-root-margin="0px 0px -55%">
     <a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#main-content">Saltar al contenido principal</a>
-    <main id="main-content" tabindex="-1" class="login-page container-fluid p-0">
-      <div class="row g-0 min-vh-100">
-      <aside class="brand-panel col-12 col-lg-4 d-grid align-items-center" aria-label="Librería Bazar Marvi">
-        <div class="brand-content mx-auto">
-          <img class="brand-logo" src="assets/logo.png" alt="Librería Bazar Marvi" />
-          <h1 class="brand-title">LIBRERIA Bazar Marvi</h1>
+
+    <!-- ===== Cabecera pública (misma identidad que los módulos internos) ===== -->
+    <header class="sales-header site-header sticky-top">
+      <nav class="navbar navbar-expand-lg sales-header__content site-header__content" aria-label="Navegación principal">
+        <div class="container">
+          <a class="navbar-brand sales-header__brand d-flex align-items-center gap-3" href="#inicio">
+            <img class="site-header__logo" src="assets/logo.png" alt="" width="64" height="64" />
+            <span>
+              <span class="sales-header__business">LIBRERIA BAZAR</span>
+              <span class="site-header__name">MARVI</span>
+            </span>
+          </a>
+          <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavbar" aria-controls="siteNavbar" aria-expanded="false" aria-label="Abrir navegación">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="siteNavbar">
+            <ul class="navbar-nav sales-nav ms-lg-auto align-items-lg-center gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+              <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+              <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+              <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+              <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+              <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                <a class="btn site-btn-blue" href="#" data-whatsapp="Hola, quisiera hacer una consulta." target="_blank" rel="noopener">
+                  Escríbenos<span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-      </aside>
+      </nav>
+    </header>
 
-      <section class="login-panel col-12 col-lg-8 d-grid align-items-center" aria-labelledby="login-title">
-        <div class="login-card card border-0">
-          <img
-            class="user-avatar mx-auto"
-            src="https://cdn-icons-png.flaticon.com/512/6676/6676023.png"
-            alt="Avatar de usuario"
-            width="160"
-            height="160"
-          />
-
-          <h1 id="login-title" class="sr-only">Iniciar sesión</h1>
-          <form class="login-form" novalidate>
-            <div class="field mb-3">
-              <label class="form-label" for="username">Usuario:</label>
-              <input class="form-control" id="username" name="username" type="text" autocomplete="username" required />
+    <main id="main-content" tabindex="-1">
+      <!-- ===== Portada ===== -->
+      <section id="inicio" class="site-hero py-5" aria-labelledby="hero-title">
+        <div class="container py-lg-4">
+          <div class="row g-5 align-items-center">
+            <div class="col-12 col-lg-7">
+              <p class="mb-3">
+                <span id="open-status" class="badge rounded-pill site-status" role="status">Consultando horario…</span>
+              </p>
+              <h1 id="hero-title" class="site-hero__title">Todo para el colegio, la oficina y tus ideas</h1>
+              <p class="lead my-4">
+                En <strong>Librería Bazar Marvi</strong> encuentras útiles escolares, artículos de oficina,
+                materiales de arte y detalles para regalar, con atención cercana y precios justos.
+              </p>
+              <div class="d-flex flex-wrap gap-3">
+                <a class="btn btn-marvi btn-lg site-btn" href="#productos">Ver productos</a>
+                <a class="btn btn-outline-marvi btn-lg site-btn" href="#contacto">Cómo llegar</a>
+              </div>
             </div>
-
-            <div class="field mb-3">
-              <label class="form-label" for="password">Contraseña:</label>
-              <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required />
+            <div class="col-12 col-lg-5">
+              <div class="site-hero__panel text-center p-4 p-md-5">
+                <img class="img-fluid site-hero__logo" src="assets/logo.png" alt="Logotipo de Librería Bazar Marvi" />
+                <p class="site-hero__panel-title mt-3 mb-0">LIBRERIA Bazar Marvi</p>
+              </div>
             </div>
-
-            <button class="btn btn-marvi" type="submit">Iniciar sesión</button>
-            <p class="form-message" role="status" aria-live="polite"></p>
-          </form>
+          </div>
         </div>
       </section>
-      </div>
+
+      <!-- ===== Categorías destacadas ===== -->
+      <section class="site-band py-4" aria-label="Lo que encontrarás en Marvi">
+        <div class="container">
+          <ul class="row g-3 list-unstyled mb-0 text-center">
+            <li class="col-6 col-lg-3">
+              <div class="site-feature h-100 p-3">
+                <span class="site-feature__icon" aria-hidden="true">🎒</span>
+                <span class="d-block fw-bold">Útiles escolares</span>
+              </div>
+            </li>
+            <li class="col-6 col-lg-3">
+              <div class="site-feature h-100 p-3">
+                <span class="site-feature__icon" aria-hidden="true">🗂️</span>
+                <span class="d-block fw-bold">Oficina</span>
+              </div>
+            </li>
+            <li class="col-6 col-lg-3">
+              <div class="site-feature h-100 p-3">
+                <span class="site-feature__icon" aria-hidden="true">🎨</span>
+                <span class="d-block fw-bold">Arte y manualidades</span>
+              </div>
+            </li>
+            <li class="col-6 col-lg-3">
+              <div class="site-feature h-100 p-3">
+                <span class="site-feature__icon" aria-hidden="true">🎁</span>
+                <span class="d-block fw-bold">Bazar y regalos</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== Catálogo público (lee el catálogo compartido marvi-products) ===== -->
+      <section id="productos" class="py-5" aria-labelledby="products-title">
+        <div class="container">
+          <div class="row align-items-end g-3 mb-4">
+            <div class="col-12 col-lg-6">
+              <h2 id="products-title" class="site-section-title">Nuestros productos</h2>
+              <p class="mb-0 text-body-secondary">Consulta precios y disponibilidad antes de visitarnos.</p>
+            </div>
+            <div class="col-12 col-lg-6">
+              <form class="input-group" role="search" id="catalog-form">
+                <label class="visually-hidden" for="catalog-search">Buscar en el catálogo</label>
+                <input id="catalog-search" class="form-control" type="search" placeholder="Buscar por nombre o marca..." autocomplete="off" />
+                <button class="btn btn-outline-marvi" type="submit" aria-label="Buscar">
+                  <span aria-hidden="true">&#128269;</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="nav nav-pills site-pills gap-2 mb-4" id="catalog-categories" role="group" aria-label="Filtrar por categoría"></div>
+
+          <p id="catalog-count" class="visually-hidden" aria-live="polite"></p>
+          <div id="catalog-grid" class="row g-4"></div>
+          <p id="catalog-empty" class="alert alert-light border text-center mt-3" hidden>
+            No encontramos productos con esa búsqueda. ¡Escríbenos y lo buscamos por ti!
+          </p>
+          <p class="small text-body-secondary mt-4 mb-0">
+            Precios referenciales en soles (incluyen IGV). La disponibilidad puede variar según el stock en tienda.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== Servicios ===== -->
+      <section id="servicios" class="site-section-alt py-5" aria-labelledby="services-title">
+        <div class="container">
+          <h2 id="services-title" class="site-section-title text-center mb-2">Servicios</h2>
+          <p class="text-center text-body-secondary mb-5">Más que una librería: te ayudamos a ahorrar tiempo.</p>
+          <div class="row g-4">
+            <div class="col-12 col-md-6 col-xl-3">
+              <article class="card site-card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                  <span class="site-card__icon" aria-hidden="true">📋</span>
+                  <h3 class="h5 card-title mt-3">Listas escolares</h3>
+                  <p class="card-text">Envíanos la lista del colegio y la preparamos completa para que solo pases a recogerla.</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <article class="card site-card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                  <span class="site-card__icon" aria-hidden="true">🖨️</span>
+                  <h3 class="h5 card-title mt-3">Impresiones y copias</h3>
+                  <p class="card-text">Impresión a color y blanco y negro, fotocopias, anillados y escaneos.</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <article class="card site-card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                  <span class="site-card__icon" aria-hidden="true">📚</span>
+                  <h3 class="h5 card-title mt-3">Forrado y etiquetado</h3>
+                  <p class="card-text">Forramos cuadernos y libros y colocamos etiquetas con el nombre del estudiante.</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+              <article class="card site-card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                  <span class="site-card__icon" aria-hidden="true">💬</span>
+                  <h3 class="h5 card-title mt-3">Pedidos por WhatsApp</h3>
+                  <p class="card-text">Haz tu pedido por mensaje y recógelo en tienda sin hacer colas.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Llamado a la acción ===== -->
+      <section class="site-cta py-5" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-12 col-lg-8">
+              <h2 id="cta-title" class="h3 fw-bold mb-2">¿Ya tienes tu lista escolar?</h2>
+              <p class="mb-0 fs-5">Mándanos una foto por WhatsApp y te enviamos la cotización.</p>
+            </div>
+            <div class="col-12 col-lg-4 text-lg-end">
+              <a class="btn site-btn-blue btn-lg site-btn" href="#" data-whatsapp="Hola, quisiera cotizar mi lista escolar." target="_blank" rel="noopener">
+                Cotizar mi lista<span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Nosotros ===== -->
+      <section id="nosotros" class="py-5" aria-labelledby="about-title">
+        <div class="container">
+          <div class="row g-5 align-items-center">
+            <div class="col-12 col-lg-6">
+              <h2 id="about-title" class="site-section-title">Sobre nosotros</h2>
+              <!-- EDITAR: reemplaza este texto con la historia real del negocio -->
+              <p>
+                Librería Bazar Marvi es un negocio familiar dedicado a acompañar a estudiantes, docentes,
+                familias y emprendedores de nuestra comunidad con los materiales que necesitan día a día.
+              </p>
+              <p class="mb-0">
+                Trabajamos con marcas reconocidas y mantenemos nuestro inventario actualizado para que
+                encuentres lo que buscas en un solo lugar.
+              </p>
+            </div>
+            <div class="col-12 col-lg-6">
+              <ul class="list-unstyled row g-3 mb-0">
+                <li class="col-12 col-sm-6">
+                  <div class="site-value h-100 p-4">
+                    <h3 class="h6 fw-bold mb-1">Atención cercana</h3>
+                    <p class="mb-0 small">Te asesoramos para elegir lo que realmente necesitas.</p>
+                  </div>
+                </li>
+                <li class="col-12 col-sm-6">
+                  <div class="site-value h-100 p-4">
+                    <h3 class="h6 fw-bold mb-1">Precios justos</h3>
+                    <p class="mb-0 small">Precios claros, con IGV incluido y sin sorpresas.</p>
+                  </div>
+                </li>
+                <li class="col-12 col-sm-6">
+                  <div class="site-value h-100 p-4">
+                    <h3 class="h6 fw-bold mb-1">Marcas de confianza</h3>
+                    <p class="mb-0 small">Stanford, Faber-Castell, Artesco y más.</p>
+                  </div>
+                </li>
+                <li class="col-12 col-sm-6">
+                  <div class="site-value h-100 p-4">
+                    <h3 class="h6 fw-bold mb-1">Stock actualizado</h3>
+                    <p class="mb-0 small">Consulta la disponibilidad en línea antes de venir.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Contacto ===== -->
+      <section id="contacto" class="site-section-alt py-5" aria-labelledby="contact-title">
+        <div class="container">
+          <h2 id="contact-title" class="site-section-title text-center mb-5">Visítanos o escríbenos</h2>
+          <div class="row g-4">
+            <div class="col-12 col-lg-5">
+              <div class="card site-card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                  <h3 class="h5 fw-bold mb-3">Información</h3>
+                  <!-- EDITAR: datos reales del negocio -->
+                  <dl class="site-info mb-4">
+                    <dt>Dirección</dt>
+                    <dd>Av. Principal 123, Lima, Perú</dd>
+                    <dt>Teléfono / WhatsApp</dt>
+                    <dd><a href="tel:+51999999999">+51 999 999 999</a></dd>
+                    <dt>Correo</dt>
+                    <dd><a href="mailto:contacto@libreriamarvi.pe">contacto@libreriamarvi.pe</a></dd>
+                  </dl>
+                  <h3 class="h6 fw-bold">Horario de atención</h3>
+                  <table class="table table-sm mb-0 site-hours">
+                    <caption class="visually-hidden">Horario de atención por día</caption>
+                    <tbody>
+                      <tr><th scope="row">Lunes a viernes</th><td class="text-end">8:00 a. m. – 8:00 p. m.</td></tr>
+                      <tr><th scope="row">Sábado</th><td class="text-end">8:00 a. m. – 8:00 p. m.</td></tr>
+                      <tr><th scope="row">Domingo</th><td class="text-end">9:00 a. m. – 2:00 p. m.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-7">
+              <div class="card site-card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                  <h3 class="h5 fw-bold mb-1">Envíanos un mensaje</h3>
+                  <p class="small text-body-secondary">Tu consulta se abrirá en WhatsApp, en una pestaña nueva, para que la envíes directamente. Los campos con <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
+                  <form id="contact-form" class="row g-3" novalidate>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="contact-name">Nombre <span class="text-danger-emphasis" aria-hidden="true">*</span></label>
+                      <input class="form-control" id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error" />
+                      <div id="contact-name-error" class="invalid-feedback">Error: escribe tu nombre.</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="contact-topic">Motivo</label>
+                      <select class="form-select" id="contact-topic" name="topic">
+                        <option>Consulta de producto</option>
+                        <option>Lista escolar</option>
+                        <option>Impresiones y copias</option>
+                        <option>Pedido para recoger</option>
+                        <option>Otro</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="contact-message">Mensaje <span class="text-danger-emphasis" aria-hidden="true">*</span></label>
+                      <textarea class="form-control" id="contact-message" name="message" rows="4" required aria-describedby="contact-message-error"></textarea>
+                      <div id="contact-message-error" class="invalid-feedback">Error: escribe tu mensaje.</div>
+                    </div>
+                    <div class="col-12">
+                      <button class="btn btn-marvi site-btn" type="submit">Enviar por WhatsApp<span class="visually-hidden"> (se abre en una pestaña nueva)</span></button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="ratio ratio-21x9 site-map rounded-3 overflow-hidden shadow-sm">
+                <!-- EDITAR: cambia la búsqueda "q=" por la dirección real -->
+                <iframe
+                  src="https://maps.google.com/maps?q=Lima%2C%20Per%C3%BA&z=15&output=embed"
+                  title="Mapa de ubicación de Librería Bazar Marvi"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
+    <!-- ===== Pie de página ===== -->
+    <footer class="site-footer pt-5 pb-4">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-md-5">
+            <p class="site-footer__brand mb-2">LIBRERIA BAZAR <span>MARVI</span></p>
+            <p class="mb-0">Útiles escolares, oficina, arte y regalos para toda la familia.</p>
+          </div>
+          <nav class="col-6 col-md-3" aria-label="Enlaces del pie de página">
+            <h2 class="h6 fw-bold">Navegación</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="#productos">Productos</a></li>
+              <li><a href="#servicios">Servicios</a></li>
+              <li><a href="#nosotros">Nosotros</a></li>
+              <li><a href="#contacto">Contacto</a></li>
+              <li><a href="accesibilidad.html">Accesibilidad</a></li>
+            </ul>
+          </nav>
+          <div class="col-6 col-md-4">
+            <h2 class="h6 fw-bold">Contacto</h2>
+            <ul class="list-unstyled mb-0">
+              <li>Av. Principal 123, Lima</li>
+              <li><a href="tel:+51999999999">+51 999 999 999</a></li>
+              <li><a href="#" data-whatsapp="Hola, quisiera hacer una consulta." target="_blank" rel="noopener">WhatsApp<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4" />
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+          <p class="mb-0">&copy; <span id="current-year">2026</span> Librería Bazar Marvi. Todos los derechos reservados.</p>
+          <!-- Acceso discreto para el personal de la tienda -->
+          <a class="site-staff-link" href="acceso.html" rel="nofollow" aria-label="Acceso del personal" title="Acceso del personal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M8 1a3 3 0 0 0-3 3v3H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1V4a3 3 0 0 0-3-3Zm2 6H6V4a2 2 0 1 1 4 0v3Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
     <button id="accessibility-toggle" class="accessibility-toggle" type="button" aria-expanded="false" aria-controls="accessibility-panel" aria-label="Abrir configuración de accesibilidad"></button>
-    <script src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="sitio.js"></script>
     <script src="accessibility-toggle.js"></script>
   </body>
 </html>

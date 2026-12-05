@@ -565,3 +565,84 @@ html[data-accessibility-colors="on"] :focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ===== Marca del encabezado en modo de colores accesibles ===== */
+html[data-accessibility-colors="on"] .sales-header__brand :is(h1, .site-header__name) {
+  color: #fff;
+}
+
+html[data-accessibility-colors="on"] .sales-header .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+html[data-accessibility-colors="on"] .brand-back {
+  color: #fff;
+}
+
+html[data-accessibility-colors="on"] .login-title {
+  color: #082f66;
+}
+
+/* ===== Lectura y navegación (panel de accesibilidad) ===== */
+.accessibility-panel__option + .accessibility-panel__option {
+  margin-top: 0.6rem;
+}
+
+.accessibility-panel__link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #082f66;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* WCAG 1.4.12: espaciado de texto (interlineado 1.5, párrafos 2×, letras 0.12em, palabras 0.16em) */
+html[data-a11y-spacing="on"] body *:not(svg, svg *) {
+  line-height: 1.5 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+html[data-a11y-spacing="on"] body p {
+  margin-bottom: 2em !important;
+}
+
+/* Enlaces siempre subrayados y resaltados */
+html[data-a11y-links="on"] a:not(.btn) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 0.2em;
+}
+
+html[data-a11y-links="on"] a:not(.btn, .navbar-brand, .site-footer a, .brand-back):not(.sales-header a) {
+  background-color: #fff3bd;
+  color: #082f66 !important;
+}
+
+/* Fuente sin serifas de fácil lectura */
+html[data-a11y-font="on"] body,
+html[data-a11y-font="on"] body :is(button, input, select, textarea, .btn) {
+  font-family: Verdana, Tahoma, "Segoe UI", Arial, sans-serif !important;
+}
+
+/* Foco del teclado más grueso y visible */
+html[data-a11y-focus="on"] :focus-visible {
+  outline: 4px solid #b84b00 !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 8px #fff, 0 0 0 11px #082f66 !important;
+}
+
+/* WCAG 2.3.3: detener animaciones y desplazamiento suave */
+html[data-a11y-motion="on"],
+html[data-a11y-motion="on"] *,
+html[data-a11y-motion="on"] *::before,
+html[data-a11y-motion="on"] *::after {
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+html[data-a11y-motion="on"] .site-product:hover {
+  transform: none !important;
+}

@@ -10,6 +10,22 @@ const confirmSaleButton = document.querySelector("#confirm-sale");
 const saleNotice = document.querySelector("#sale-notice");
 const clearSearchButton = document.querySelector("#clear-product-search");
 const PLACEHOLDER_IMAGE = "assets/products/placeholder.svg";
+const announcer = document.querySelector("#sr-announcer");
+
+// Escapa texto del catálogo antes de insertarlo como HTML.
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
+}
+
+// WCAG 4.1.3: anuncia a lectores de pantalla los cambios del ticket sin mover el foco.
+function announce(message) {
+  announcer.textContent = "";
+  window.setTimeout(() => {
+    announcer.textContent = message;
+  }, 50);
+}
 
 const initialProducts = [
   {
@@ -116,8 +132,8 @@ function renderResults(query = "") {
       item.type = "button";
       item.innerHTML = `
         <span class="d-flex align-items-center gap-2">
-          <img class="product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(product)}" alt="${product.name}">
-          <span>${product.name}</span>
+          <img class="product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(product)}" alt="">
+          <span>${escapeHTML(product.name)}</span>
         </span>
         <strong>${formatCurrency(product.price)}</strong>
       `;
@@ -133,16 +149,16 @@ function selectProduct(product) {
   productDetail.hidden = false;
   productDetail.innerHTML = `
     <div class="card-body">
-      <div class="product-detail__title">${product.name}</div>
+      <h3 class="product-detail__title h5">${escapeHTML(product.name)}</h3>
       <div class="row g-3 align-items-center">
       <div class="col-auto">
-        <img class="product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(product)}" alt="${product.name}">
+        <img class="product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(product)}" alt="">
       </div>
       <dl class="col product-detail__info">
-        <dt>Categoría</dt><dd>${product.category}</dd>
-        <dt>Marca</dt><dd>${product.brand}</dd>
-        <dt>Stock</dt><dd class="${hasStock ? "" : "stock-unavailable"}">[ ${product.stock} unid. ]</dd>
-        <dt>Código</dt><dd>${product.code}</dd>
+        <dt>Categoría</dt><dd>${escapeHTML(product.category)}</dd>
+        <dt>Marca</dt><dd>${escapeHTML(product.brand)}</dd>
+        <dt>Stock</dt><dd class="${hasStock ? "" : "stock-unavailable"}">[ ${product.stock} unid. ]${hasStock ? "" : " (sin stock)"}</dd>
+        <dt>Código</dt><dd>${escapeHTML(product.code)}</dd>
         <dt>Precio</dt><dd>${formatCurrency(product.price)}</dd>
       </dl>
       <div class="col-12 col-sm-auto">
@@ -162,7 +178,10 @@ function addProduct(product) {
   const existing = cart.find((item) => item.name === product.name);
 
   if (existing) {
-    if (existing.quantity >= product.stock) return;
+    if (existing.quantity >= product.stock) {
+      announce(`No hay más stock de ${product.name}. Máximo ${product.stock} unidades.`);
+      return;
+    }
     existing.quantity += 1;
   } else {
     if (product.stock <= 0) return;
@@ -170,6 +189,8 @@ function addProduct(product) {
   }
 
   renderTicket();
+  const quantity = cart.find((item) => item.name === product.name).quantity;
+  announce(`${product.name} agregado. Cantidad: ${quantity}. Total: ${totalElement.textContent}.`);
 }
 
 function renderTicket() {
@@ -180,15 +201,15 @@ function renderTicket() {
       row.innerHTML = `
         <td>
           <span class="d-flex align-items-center gap-2">
-          <img class="ticket-product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(item)}" alt="${item.name}">
-          <span>${item.name}</span>
+          <img class="ticket-product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(item)}" alt="">
+          <span>${escapeHTML(item.name)}</span>
           </span>
         </td>
         <td>
         <span class="quantity-control d-flex align-items-center justify-content-center gap-1">
-          <button class="btn btn-outline-primary btn-sm rounded-circle" type="button" aria-label="Disminuir cantidad de ${item.name}">−</button>
-          <strong>${item.quantity}</strong>
-          <button class="btn btn-outline-primary btn-sm rounded-circle" type="button" aria-label="Aumentar cantidad de ${item.name}">+</button>
+          <button class="btn btn-outline-primary btn-sm rounded-circle" type="button" aria-label="Disminuir cantidad de ${escapeHTML(item.name)}">−</button>
+          <strong><span class="visually-hidden">Cantidad: </span>${item.quantity}</strong>
+          <button class="btn btn-outline-primary btn-sm rounded-circle" type="button" aria-label="Aumentar cantidad de ${escapeHTML(item.name)}">+</button>
         </span>
         </td>
         <td class="text-end">${formatCurrency(item.price)}</td>
@@ -211,7 +232,10 @@ confirmSaleButton.disabled = cart.length === 0;
 }
 
 function changeQuantity(item, change) {
-  if (change > 0 && item.quantity >= item.stock) return;
+  if (change > 0 && item.quantity >= item.stock) {
+    announce(`No hay más stock de ${item.name}. Máximo ${item.stock} unidades.`);
+    return;
+  }
   item.quantity += change;
 
   if (item.quantity <= 0) {
@@ -219,6 +243,15 @@ function changeQuantity(item, change) {
   }
 
   renderTicket();
+  announce(
+    item.quantity > 0
+      ? `${item.name}: cantidad ${item.quantity}. Total: ${totalElement.textContent}.`
+      : `${item.name} eliminado del ticket. Total: ${totalElement.textContent}.`,
+  );
+  // Si la fila desapareció, el foco vuelve a un lugar estable (WCAG 2.4.3).
+  if (item.quantity <= 0) {
+    (ticketItems.querySelector("button") || searchInput).focus();
+  }
 }
 
 function showSaleNotice() {
@@ -228,7 +261,7 @@ function showSaleNotice() {
   noticeTimeout = window.setTimeout(() => {
     saleNotice.classList.remove("show");
     saleNotice.classList.add("d-none");
-  }, 2200);
+  }, 6000); // WCAG 2.2.1: tiempo suficiente para leer el aviso
 }
 
 searchForm.addEventListener("submit", (event) => {
@@ -257,6 +290,7 @@ confirmSaleButton.addEventListener("click", () => {
   if (hasInsufficientStock) {
     cart.splice(0, cart.length);
     renderTicket();
+    announce("Venta cancelada: el stock cambió y no alcanza para algunos productos. Vuelva a agregar los productos.");
     return;
   }
 

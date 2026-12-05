@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Módulo de inventario de Librería Bazar Marvi" />
     <title>Librería Bazar Marvi | Módulo Inventario</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <script src="roles.js"></script>
+    <script src="auth-guard.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -47,6 +50,12 @@
             </li>
             <li class="nav-item">
               <a class="nav-link" href="gerencia.html">Gerencia</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="index.html">Sitio web</a></li>
+            <li class="nav-item">
+              <button class="nav-link" type="button" data-marvi-logout>
+                Cerrar sesión<span class="visually-hidden"> de </span><span class="visually-hidden" data-marvi-user></span>
+              </button>
             </li>
           </ul>
         </div>

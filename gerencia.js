@@ -5,6 +5,13 @@ const previousCategories = document.querySelector("#previous-categories");
 const nextCategories = document.querySelector("#next-categories");
 const PLACEHOLDER_IMAGE = "assets/products/placeholder.svg";
 
+// Escapa texto del catálogo antes de insertarlo como HTML.
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
+}
+
 const initialProducts = [
   { name: "Cuaderno Stanford 100h rayado", category: "Cuadernos", brand: "Stanford", code: "775123456789t", image: "assets/products/cuaderno_standfor.jpg", stock: 45, minStock: 10 },
   { name: "Lápiz de grafito", category: "Escritura", brand: "Faber-Castell", code: "4005401170012", image: "assets/products/lapiz_grafito.jpg", stock: 80, minStock: 20 },
@@ -66,8 +73,7 @@ function renderCategories() {
       button.type = "button";
       button.className = `nav-link category-button${activeCategory === category ? " active" : ""}`;
       button.textContent = category;
-      button.setAttribute("role", "tab");
-      button.setAttribute("aria-selected", String(activeCategory === category));
+      // WCAG 4.1.2: botones de filtro con estado presionado (no pestañas sin panel).
       button.setAttribute("aria-pressed", String(activeCategory === category));
       button.addEventListener("click", () => {
         activeCategory = category;
@@ -91,13 +97,13 @@ function renderProducts() {
       const status = getStatus(product);
       const row = document.createElement("tr");
       row.innerHTML = `
-        <td><img class="table-product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(product)}" alt="${product.name}"></td>
+        <td><img class="table-product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(product)}" alt=""></td>
         <td><span class="badge status ${status.className}">${status.label}</span></td>
-        <th scope="row">${product.name}</th>
-        <td>${product.category || "-"}</td>
+        <th scope="row">${escapeHTML(product.name)}</th>
+        <td>${escapeHTML(product.category || "-")}</td>
         <td>${product.stock} unid.</td>
         <td>${product.minStock} unid.</td>
-        <td>${product.supplier || product.brand || "-"}</td>
+        <td>${escapeHTML(product.supplier || product.brand || "-")}</td>
       `;
       return row;
     }),

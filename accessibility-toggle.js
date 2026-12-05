@@ -4,6 +4,14 @@
     colors: "marvi-accessibility-colors",
   };
   const TEXT_SCALES = [90, 100, 110, 120, 130];
+  // Cada opción se guarda en localStorage y se aplica como data-a11y-<clave>="on" en <html>.
+  const EXTRA_OPTIONS = [
+    { key: "spacing", label: "Aumentar espaciado del texto" },
+    { key: "links", label: "Resaltar enlaces" },
+    { key: "font", label: "Fuente de fácil lectura" },
+    { key: "focus", label: "Resaltar foco del teclado" },
+    { key: "motion", label: "Detener animaciones" },
+  ];
   const toggle = document.querySelector("#accessibility-toggle");
   const root = document.documentElement;
   const originalFontSizes = new Map();
@@ -116,10 +124,60 @@
     colorSection.setAttribute("aria-labelledby", colorLabel.id);
     colorSection.append(colorToggle, colorLabel);
 
-    panel.append(header, textSection, colorSection);
+    // Ajustes adicionales de lectura y navegación (WCAG 1.4.8, 1.4.12, 2.3.3, 2.4.7).
+    const readingSection = createElement("section", "accessibility-panel__group");
+    const readingTitle = createElement(
+      "h3",
+      "accessibility-panel__section-title",
+      "Lectura y navegación",
+    );
+    readingTitle.id = "accessibility-reading-title";
+    readingSection.setAttribute("aria-labelledby", readingTitle.id);
+    readingSection.append(readingTitle);
+
+    const optionToggles = {};
+    EXTRA_OPTIONS.forEach((option) => {
+      const row = createElement(
+        "div",
+        "accessibility-panel__color-setting accessibility-panel__option",
+      );
+      const checkbox = createElement("input", "accessibility-panel__checkbox");
+      checkbox.type = "checkbox";
+      checkbox.id = `accessibility-${option.key}-toggle`;
+      checkbox.dataset.option = option.key;
+      const label = createElement(
+        "label",
+        "accessibility-panel__color-label",
+        option.label,
+      );
+      label.htmlFor = checkbox.id;
+      row.append(checkbox, label);
+      readingSection.append(row);
+      optionToggles[option.key] = checkbox;
+    });
+
+    const resetAllButton = createElement(
+      "button",
+      "accessibility-panel__reset",
+      "Restablecer todo",
+    );
+    resetAllButton.type = "button";
+    readingSection.append(resetAllButton);
+
+    const statementLink = createElement(
+      "a",
+      "accessibility-panel__link",
+      "Declaración de accesibilidad",
+    );
+    statementLink.href = "accesibilidad.html";
+    readingSection.append(statementLink);
+
+    panel.append(header, textSection, colorSection, readingSection);
     document.body.append(panel);
 
     return {
+      optionToggles,
+      resetAllButton,
       panel,
       closeButton,
       decreaseButton,
@@ -131,6 +189,8 @@
   }
 
   const {
+    optionToggles,
+    resetAllButton,
     panel,
     closeButton,
     decreaseButton,
@@ -307,8 +367,37 @@
   }
   colorsEnabled = readPreference(STORAGE_KEYS.colors) === "true";
 
+  function optionStorageKey(key) {
+    return `marvi-accessibility-${key}`;
+  }
+
+  function setOption(key, enabled, persist = true) {
+    if (enabled) {
+      root.setAttribute(`data-a11y-${key}`, "on");
+    } else {
+      root.removeAttribute(`data-a11y-${key}`);
+    }
+    optionToggles[key].checked = enabled;
+    if (persist) savePreference(optionStorageKey(key), String(enabled));
+    // El espaciado y la fuente cambian el tamaño de las cajas: se recalcula el texto.
+    if (textScale !== 100 && (key === "spacing" || key === "font")) applyTextScale();
+  }
+
   applyTextScale();
   applyColorPreference();
+  EXTRA_OPTIONS.forEach(({ key }) => {
+    setOption(key, readPreference(optionStorageKey(key)) === "true", false);
+  });
+
+  Object.entries(optionToggles).forEach(([key, checkbox]) => {
+    checkbox.addEventListener("change", () => setOption(key, checkbox.checked));
+  });
+
+  resetAllButton.addEventListener("click", () => {
+    setTextScale(100);
+    setColorPreference(false);
+    EXTRA_OPTIONS.forEach(({ key }) => setOption(key, false));
+  });
 
   toggle.addEventListener("click", () => {
     if (panel.hidden) {
@@ -358,6 +447,12 @@
     if (event.key === STORAGE_KEYS.colors) {
       setColorPreference(event.newValue === "true", false);
     }
+
+    EXTRA_OPTIONS.forEach(({ key }) => {
+      if (event.key === optionStorageKey(key)) {
+        setOption(key, event.newValue === "true", false);
+      }
+    });
   });
 
   const textObserver = new MutationObserver(() => {

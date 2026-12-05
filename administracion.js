@@ -14,6 +14,13 @@ const removeImageButton = productForm.querySelector("#remove-image");
 const fields = [...productForm.querySelectorAll("input:not([type=\"file\"])")];
 const PLACEHOLDER_IMAGE = "assets/products/placeholder.svg";
 
+// Escapa texto del catálogo antes de insertarlo como HTML.
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
+}
+
 const initialProducts = [
   {
     name: "Cuaderno Stanford 100h rayado",
@@ -182,8 +189,8 @@ function renderSearchResults(query = "") {
       button.type = "button";
       button.innerHTML = `
         <span class="d-flex align-items-center gap-2">
-          <img class="product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(product)}" alt="${product.name}">
-          <span>${product.name}</span>
+          <img class="product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(product)}" alt="">
+          <span>${escapeHTML(product.name)}</span>
         </span>
       `;
       button.addEventListener("click", () => selectProduct(product));
@@ -204,7 +211,7 @@ function renderProductInfo(product) {
   const imageElement = document.createElement("img");
   imageElement.className = "product-thumbnail img-fluid img-thumbnail object-fit-cover mx-auto";
   imageElement.src = getProductImage(product);
-  imageElement.alt = product.name;
+  imageElement.alt = `Imagen de ${product.name}`;
 
   const imageColumn = document.createElement("div");
   imageColumn.className = "col-12 text-center";
@@ -296,7 +303,7 @@ function showNotice(message) {
   noticeTimeout = window.setTimeout(() => {
     notice.classList.remove("show");
     notice.hidden = true;
-  }, 2200);
+  }, 6000); // WCAG 2.2.1: tiempo suficiente para leer el aviso
 }
 
 productForm.addEventListener("submit", (event) => {

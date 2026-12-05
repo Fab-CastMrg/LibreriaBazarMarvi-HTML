@@ -15,6 +15,13 @@ const acceptAlert = document.querySelector("#accept-alert");
 const PLACEHOLDER_IMAGE = "assets/products/placeholder.svg";
 const warningImage = "assets/status/warning.svg";
 const dangerImage = "assets/status/danger.svg";
+
+// Escapa texto del catálogo antes de insertarlo como HTML.
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
+}
 const initialProducts = [
   {
     name: "Cuaderno Stanford 100h rayado",
@@ -116,15 +123,28 @@ function renderList(query = "") {
   stockList.replaceChildren(...matches.map((product) => {
     const row = document.createElement("tr");
     const status = statusFor(product);
-    row.className = `${status.className} ${selectedProduct === product ? "selected" : ""}`;
+    const isSelected = selectedProduct === product;
+    row.className = `${status.className} ${isSelected ? "selected" : ""}`;
+    // WCAG 2.1.1: cada fila tiene un botón para seleccionarla con teclado.
     row.innerHTML = `
-      <td><img class="table-product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(product)}" alt="${product.name}"></td>
-      <th scope="row">${product.name}</th>
+      <td><img class="table-product-thumbnail img-fluid img-thumbnail object-fit-cover" src="${getProductImage(product)}" alt=""></td>
+      <th scope="row">
+        <button type="button" class="btn btn-link p-0 text-start text-reset fw-bold select-stock-row" aria-pressed="${isSelected}">
+          ${escapeHTML(product.name)}<span class="visually-hidden">${isSelected ? " (seleccionado)" : ", seleccionar para editar"}</span>
+        </button>
+      </th>
       <td>${product.stock} unid.</td>
       <td>${product.minStock} unid.</td>
       <td><span class="stock-status"><span class="badge ${status.className === "status-danger" ? "text-bg-danger" : status.className === "status-warning" ? "text-bg-warning" : "text-bg-success"}">${status.image ? `<img src="${status.image}" alt=""> ` : ""}${status.label}</span></span></td>
     `;
-    row.addEventListener("click", () => selectProduct(product));
+    row.addEventListener("click", (event) => {
+      if (event.target.closest(".select-stock-row")) return;
+      selectProduct(product);
+    });
+    row.querySelector(".select-stock-row").addEventListener("click", () => {
+      selectProduct(product);
+      currentStockInput.focus();
+    });
     return row;
   }));
 }
@@ -176,7 +196,7 @@ function showUpdateNotice() {
   noticeTimeout = window.setTimeout(() => {
     updateNotice.classList.remove("show");
     updateNotice.hidden = true;
-  }, 2200);
+  }, 6000); // WCAG 2.2.1: tiempo suficiente para leer el aviso
 }
 
 searchInput.addEventListener("input", () => {

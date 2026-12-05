@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Declaración de accesibilidad del sitio web de Librería Bazar Marvi (WCAG 2.1 nivel AA)." />
+    <meta name="theme-color" content="#ff8526" />
+    <title>Declaración de accesibilidad | Librería Bazar Marvi</title>
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="marvi.css" />
+    <link rel="stylesheet" href="sitio.css" />
+    <link rel="stylesheet" href="accessibility.css" />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#main-content">Saltar al contenido principal</a>
+
+    <header class="sales-header site-header">
+      <nav class="navbar sales-header__content site-header__content" aria-label="Navegación principal">
+        <div class="container">
+          <a class="navbar-brand sales-header__brand d-flex align-items-center gap-3" href="index.html">
+            <img class="site-header__logo" src="assets/logo.png" alt="" width="64" height="64" />
+            <span>
+              <span class="sales-header__business">LIBRERIA BAZAR</span>
+              <span class="site-header__name">MARVI</span>
+              <span class="visually-hidden">, ir a la página de inicio</span>
+            </span>
+          </a>
+          <ul class="navbar-nav sales-nav flex-row ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">&larr; Volver al inicio</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <article class="col-12 col-lg-9 site-statement">
+            <h1 class="site-section-title mb-3">Declaración de accesibilidad</h1>
+            <p class="lead">
+              Librería Bazar Marvi quiere que todas las personas puedan consultar nuestros productos,
+              servicios y datos de contacto, con o sin discapacidad y desde cualquier dispositivo.
+            </p>
+
+            <h2 class="h4 mt-5">Estándar aplicado</h2>
+            <p>
+              Este sitio se diseñó y revisó siguiendo las
+              <a href="https://www.w3.org/TR/WCAG21/" hreflang="en" lang="en">Web Content Accessibility Guidelines (WCAG) 2.1</a><span class="visually-hidden"> (en inglés)</span>
+              del W3C, con el objetivo de cumplir el <strong>nivel AA</strong>.
+            </p>
+
+            <h2 class="h4 mt-5">Estado de cumplimiento</h2>
+            <p>
+              <strong>Parcialmente conforme</strong> con WCAG 2.1 nivel AA. El contenido propio del sitio cumple los
+              criterios revisados; las excepciones se deben a contenido de terceros que no controlamos
+              (ver «Limitaciones conocidas»).
+            </p>
+
+            <h2 class="h4 mt-5">Medidas de accesibilidad</h2>
+            <ul>
+              <li><strong>Perceptible:</strong> textos alternativos en imágenes, contraste mínimo de 4.5:1 en textos y 3:1 en controles, estados indicados con texto además de color, y diseño adaptable hasta 320 px de ancho sin desplazamiento horizontal.</li>
+              <li><strong>Operable:</strong> todo se puede usar con teclado, enlace «Saltar al contenido principal», foco visible, sin límites de tiempo estrictos y sin contenido que parpadee.</li>
+              <li><strong>Comprensible:</strong> idioma de la página declarado (español), navegación coherente, etiquetas en todos los campos y mensajes de error que indican cómo corregirlos.</li>
+              <li><strong>Robusto:</strong> HTML semántico, puntos de referencia (encabezado, navegación, contenido principal y pie de página), ARIA solo donde hace falta y avisos anunciados por lectores de pantalla.</li>
+            </ul>
+
+            <h2 class="h4 mt-5">Panel de accesibilidad</h2>
+            <p>
+              El botón circular azul de la esquina inferior derecha abre un panel con estas opciones, que se guardan en tu navegador:
+            </p>
+            <ul>
+              <li>Tamaño del texto: de 90 % a 130 %.</li>
+              <li>Presentación accesible: colores de mayor contraste.</li>
+              <li>Aumentar el espaciado entre líneas, letras y palabras.</li>
+              <li>Resaltar enlaces.</li>
+              <li>Fuente de fácil lectura (sin serifas).</li>
+              <li>Resaltar el foco del teclado.</li>
+              <li>Detener animaciones. El sitio también respeta la preferencia «reducir movimiento» del sistema operativo.</li>
+            </ul>
+
+            <h2 class="h4 mt-5">Navegación con teclado</h2>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <caption>Teclas útiles para recorrer el sitio</caption>
+                <thead>
+                  <tr><th scope="col">Tecla</th><th scope="col">Acción</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><kbd>Tab</kbd> / <kbd>Mayús</kbd> + <kbd>Tab</kbd></td><td>Ir al siguiente o anterior elemento interactivo.</td></tr>
+                  <tr><td><kbd>Enter</kbd></td><td>Abrir un enlace o activar un botón.</td></tr>
+                  <tr><td><kbd>Espacio</kbd></td><td>Activar un botón o marcar una casilla.</td></tr>
+                  <tr><td><kbd>Esc</kbd></td><td>Cerrar el panel de accesibilidad o una ventana emergente.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 class="h4 mt-5">Limitaciones conocidas</h2>
+            <ul>
+              <li>El <strong>mapa de ubicación</strong> lo proporciona Google Maps y su accesibilidad depende de ese servicio. La dirección también aparece escrita en la sección de contacto.</li>
+              <li>Las <strong>consultas por WhatsApp</strong> se abren en una pestaña nueva, en un servicio externo.</li>
+              <li>Algunas <strong>imágenes de productos</strong> las sube el personal; si falta una, se muestra un aviso de «Sin imagen disponible».</li>
+            </ul>
+
+            <h2 class="h4 mt-5">Compatibilidad</h2>
+            <p>
+              El sitio está pensado para las versiones actuales de Chrome, Edge, Firefox y Safari, para lectores de pantalla como NVDA, JAWS,
+              VoiceOver y TalkBack, y para el zoom del navegador de hasta 200 %.
+            </p>
+
+            <h2 class="h4 mt-5">¿Encontraste una barrera?</h2>
+            <p>
+              Si algo del sitio no te resulta accesible, avísanos y te daremos la información por otro medio.
+            </p>
+            <!-- EDITAR: datos reales del negocio -->
+            <ul>
+              <li>Teléfono / WhatsApp: <a href="tel:+51999999999">+51 999 999 999</a></li>
+              <li>Correo: <a href="mailto:contacto@libreriamarvi.pe">contacto@libreriamarvi.pe</a></li>
+            </ul>
+
+            <p class="text-body-secondary small mt-5 mb-0">Última revisión: <time datetime="2026-12">diciembre de 2026</time>.</p>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer py-4">
+      <div class="container small">
+        <p class="mb-0">&copy; 2026 Librería Bazar Marvi. <a href="index.html">Volver al sitio web</a></p>
+      </div>
+    </footer>
+
+    <button id="accessibility-toggle" class="accessibility-toggle" type="button" aria-expanded="false" aria-controls="accessibility-panel" aria-label="Abrir configuración de accesibilidad"></button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="accessibility-toggle.js"></script>
+  </body>
+</html>

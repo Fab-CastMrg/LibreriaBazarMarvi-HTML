@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Módulo de ventas de Librería Bazar Marvi" />
     <title>Librería Bazar Marvi | Módulo Ventas</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <script src="roles.js"></script>
+    <script src="auth-guard.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -47,6 +50,12 @@
             </li>
             <li class="nav-item">
               <a class="nav-link" href="gerencia.html">Gerencia</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="index.html">Sitio web</a></li>
+            <li class="nav-item">
+              <button class="nav-link" type="button" data-marvi-logout>
+                Cerrar sesión<span class="visually-hidden"> de </span><span class="visually-hidden" data-marvi-user></span>
+              </button>
             </li>
           </ul>
         </div>
@@ -115,6 +124,8 @@
       </aside>
       </div>
     </main>
+
+    <p id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
 
     <div id="sale-notice" class="toast align-items-center text-bg-warning border-0 position-fixed bottom-0 end-0 m-3 d-none" role="status" aria-live="polite" aria-atomic="true">
       <div class="d-flex">

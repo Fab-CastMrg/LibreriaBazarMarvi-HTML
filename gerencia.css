@@ -14,17 +14,28 @@
   min-width: 0;
 }
 
+/* WCAG 1.4.3 / 1.4.1: texto oscuro sobre naranja y la categoría activa
+   se distingue por relleno, borde y subrayado, no solo por un tono distinto. */
 .category-button {
   --bs-nav-pills-link-active-bg: var(--marvi-orange);
-  color: #fff;
-  background: var(--marvi-orange);
+  border: 2px solid var(--marvi-orange);
+  color: var(--marvi-blue);
+  background: #fff;
   white-space: nowrap;
 }
 
-.category-button.active,
 .category-button:hover {
-  background: #e76f16;
-  color: #fff;
+  background: rgb(255 133 38 / 18%);
+  color: var(--marvi-blue);
+}
+
+.category-button.active {
+  background: var(--marvi-orange);
+  color: #111;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }
 
 .category-pagination .page-link {

@@ -99,6 +99,14 @@ Do not edit a file if the dependencies are not understood. Preserve shared data 
 - Keep existing classes needed by JavaScript when migrating markup. Add Bootstrap classes; do not remove selectors or DOM hooks until all references have been migrated and verified.
 - Avoid `innerHTML` rebuilds that depend on custom DOM structures when a semantic Bootstrap structure can represent the result. If dynamic `innerHTML` is retained, escape user/catalog values and preserve accessibility attributes.
 
+## Public Site and Staff Access
+
+- `index.html` (+ `sitio.css`, `sitio.js`) is the public business website. It reads `marvi-products` read-only and must never write to it.
+- `acceso.html` (+ `styles.css`, `script.js`) is the staff login, linked only through the discreet lock icon in the public footer.
+- Roles, permissions and demo users are defined only in `roles.js` (Administrador: all modules; Gerente: all except Administración; Encargado de almacén: Inventario; Vendedor: Ventas). The first module in each role list is its home page.
+- Every internal module loads `roles.js` and then `auth-guard.js` in `<head>` and has `noindex` meta. New internal modules must do the same and include the "Sitio web" and `data-marvi-logout` nav items.
+- The session lives in `sessionStorage` key `marvi-session`. Demo credentials are client-side only; do not present them as real security.
+
 ## Module-Specific Rules
 
 ### Ventas
